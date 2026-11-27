@@ -76,7 +76,10 @@ Public keys, signatures, ciphertexts, messages, and contexts are strict
 by `ScrubbedBytes` so their memory is scrubbed when it is no longer referenced
 and equality checks are constant-time. Signing and decapsulation also accept
 other `ByteArrayAccess` types, including strict `ByteString`. Operations return
-`IO (Either KpqCError value)`. Invalid signatures return `Right False`.
+`IO (Either KpqCError value)`. Incorrect key or ciphertext lengths return
+`Left (InvalidSize ...)`, and contexts longer than 255 bytes return
+`Left (ContextTooLong ...)`. Signature verification returns `Right False` for
+invalid signatures, including signatures of the wrong length.
 
 NTRU+ rejects non-canonical public keys and invalid ciphertexts. SMAUG-T uses
 implicit rejection and returns a replacement secret for an invalid
